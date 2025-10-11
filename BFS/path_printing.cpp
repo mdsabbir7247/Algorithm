@@ -1,19 +1,17 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-bool visi[100];
-int level[100];
-int parent[100];
+vector<bool> visi;
+vector<int> parent;
 
 vector<int> adj_list[100];
 
-queue<int> q;
-
 void bfs(int src)
 {
+  
+    queue<int> q;
     q.push(src);
     visi[src] = true;
-    level[src] = 0;
 
     while(!q.empty())
     {
@@ -26,7 +24,6 @@ void bfs(int src)
         {
         q.push(x);
         visi[x] = true;
-        level[x] = level[par] + 1;
         parent[x] = par;
         }
       }
@@ -39,10 +36,12 @@ int main ()
     int n , e;
     cin >> n >> e;
 
-    memset(visi,false,sizeof(visi));
-    memset(level,-1,sizeof(level));
-    memset(parent,-1,sizeof(parent));
+    // memset(visi,false,sizeof(visi));
+    // memset(level,-1,sizeof(level));
+    // memset(parent,-1,sizeof(parent));
 
+    visi.assign(n+5,false);
+    parent.assign(n,-1);
     while(e--)
     {
         int a , b;
