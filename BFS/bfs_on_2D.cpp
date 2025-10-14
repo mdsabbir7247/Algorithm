@@ -1,62 +1,66 @@
 #include<bits/stdc++.h>
 using namespace std;
+#define ll long long
+#define nl '\n' 
+#define pii pair<int,int>
+#define pll pair<long long, long long>
+#define ios ios::sync_with_stdio(false); cin.tie(nullptr);
+#define test_case int t; cin >> t; while(t--)
+//#define io freopen("inputs.txt", "r", stdin);freopen("outputs.txt", "w", stdout);
 
-int n, m;
-
-char grid[100][100];
-vector<pair<int,int>> mv = {{-1,0},{1,0},{0,-1},{0,1}};
-bool visi[100][100];
-
-bool valid(int i, int j)
+int n,m;
+vector<vector<char>> mat(100,vector<char>(100));
+vector<vector<bool>> visited(100,vector<bool>(100,false));
+bool valid(int i,int j)
 {
-    if(i < 0 || i >= n  || j < 0 || j >= m)
-    {
-        return false;
-    }
-
-    return true;
+  return (i >= 0 && i<n && j>=0 && j<m);
 }
+vector<pair<int,int>> mv = {{0,1},{0,-1},{1,0},{-1,0}};
 
-void bfs(int srci,int srcj)
+void BFS(int srci , int srcj)
 {
-    queue<pair<int,int>> q;
-    q.push({srci,srcj});
-
-    visi[srci][srcj] = true;
-
-    while(!q.empty())
+  queue<pair<int,int>> q;
+  
+  q.push({srci,srcj});
+  visited[srci][srcj]=true;
+  
+  while(!q.empty())
+  {
+    
+    auto [pari,parj] = q.front();
+    q.pop();
+    
+    cout << mat[pari][parj] << " ";
+    
+    for (auto &[x,y] : mv)
     {
-        pair<int,int> par = q.front();
-        q.pop();
-
-        cout << par.first <<" "<<par.second << endl;
-
-        for(int i=0;i<4;i++){
-            int ci = par.first + mv[i].first;
-            int cj = par.second + mv[i].second;
-
-            if(!visi[ci][cj] && valid(ci,cj))
-            {
-                q.push({ci,cj});
-                visi[ci][cj] = true;
-            }
-        }
+      int ci = pari+x;
+      int cj = parj+y;
+      if(valid(ci,cj) && !visited[ci][cj])
+      {
+        q.push({ci,cj});
+        visited[ci][cj] = true;
+      }
     }
+  }
 }
 
 int main ()
-{
-    cin >> n >> m;
-
-    for(int i=0;i<n;i++){
-      for(int j=0;j<m;j++){
-        cin >> grid[i][j];
-      }
-    }
-    memset(visi,false,sizeof(visi));
-
-    bfs(0,0);
+{ ios
+  
+  cin >> n >> m;
+  
+  for(int i=0; i<n; i++)
+  {
+      for(int j=0; j<m; j++)
+      {
+          cin >> mat[i][j];                      
+      }           
+   }
+         
+  BFS(0,0);
 
  return 0;
-
 }
+/*before submit
+check constraints*/
