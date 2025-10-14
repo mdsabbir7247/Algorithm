@@ -1,63 +1,53 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
-int n;
 
-vector<int> adj_list[1000];
-
-bool visi[105];
-
+int n,e;
+vector<vector<int>> adj;
+vector<bool> visited;
+vector<bool> path;
 bool cycle = false;
-bool pathvis[105];
 
-void dfs(int src)
-{
+void dfs(int src) {
+    visited[src] = true;
+    path[src] = true;
 
-    visi[src] = true;
-    pathvis[src] = true;
-
-        for(auto x : adj_list[src])
+    for (auto x : adj[src])
+    {
+        if (path[x])
         {
-            if(visi[x] && pathvis[x])
-            {
-                cycle = true;
-            }
-            if(!visi[x])
-            {
-                dfs(x);
-            }
-        }
-        pathvis[src] = false;
+            cycle = true;
+            return;  // early stop if cycle already found
+        } 
+
+        if (!visited[x])
+        {
+            dfs(x);
+            if(cycle) return;
+        } 
+    }
+
+    path[src] = false; // backtrack
 }
 
-int main ()
-{
-    int e;
+int main() {
     cin >> n >> e;
+
+    adj.resize(n);
+    visited.assign(n,false);
+    path.assign(n,false);
 
     while(e--)
     {
-        int a , b;
-        cin >> a >> b;
-
-         adj_list[a].push_back(b);
-
-    }
-    memset(visi,false,sizeof(visi));
-
-    memset(pathvis,false,sizeof(pathvis));
-
-    for(int i = 0; i<n ; i++)
-    {
-        if(!visi[i])
-        dfs(i);
+        int a, b; cin >> a >> b;
+        adj[a].push_back(b);
     }
 
-    if(!cycle)
-    {
-        cout <<"Cycle Not Detected\n";
-    }
+    dfs(0);
+
+    if (cycle)
+        cout << "Cycle Detected\n";
     else
-    cout << " Cycle Detected\n";
-   
- return 0;
+        cout << "Cycle Not Detected\n";
+
+    return 0;
 }
